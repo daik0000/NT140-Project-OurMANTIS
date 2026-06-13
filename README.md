@@ -126,4 +126,4 @@ Hệ thống hướng tới việc tái tạo lại độ chính xác của các
 
 1. **MANTIS:** "Detection of Zero-Day Malicious Domains Leveraging Low Reputed Hosting Infrastructure".
 2. **Aljofey et al. (2022):** "An effective detection approach for phishing websites using URL and HTML features" — Scientific Reports.
-3. **MANTIS GitHub (Tham khảo):** [boromir674/mantis](https://github.com/boromir674/mantis)
+3. **MANTIS GitHub (Tham khảo):** [fatihdeniz/mantis](https://github.com/fatihdeniz/mantis)
