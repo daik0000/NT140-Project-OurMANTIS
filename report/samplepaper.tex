@@ -1,0 +1,105 @@
+% This is samplepaper.tex, a sample chapter demonstrating the
+% LLNCS macro package for Springer Computer Science proceedings;
+% Version 2.21 of 2022/01/12
+%
+\documentclass[runningheads]{llncs}
+
+% ============================================================
+%  PACKAGES
+% ============================================================
+
+% ========================
+% Vietnamese support
+% ========================
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese,english]{babel}
+% pdflatex-compatible Vietnamese setup using UTF-8 input and T5 font encoding.
+%
+
+\usepackage{graphicx}
+% Used for displaying figures. This sample uses an inline placeholder box
+% so the document can compile even when no external image file is present.
+%
+
+% If you use the hyperref package, please uncomment the following two lines
+% to display URLs in blue roman font according to Springer's eBook style:
+%\usepackage{color}
+%\renewcommand\UrlFont{\color{blue}\rmfamily}
+%\urlstyle{rm}
+%
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fontawesome5}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\begin{document}
+%
+\title{Phát hiện Tên miền Độc hại Zero-Day\\
+    Dựa trên Hạ tầng Lưu trữ kém uy tín:\\
+    Mô phỏng và Mở rộng Hệ thống MANTIS}
+%
+%\titlerunning{Abbreviated paper title}
+% If the paper title is too long for the running head, you can set
+% an abbreviated paper title here
+%
+\author{Nguyễn Thị Mỹ Duyên\inst{1,2}\and
+Nguyễn Văn Quốc Gia\inst{1,2} \and
+Nghi Hoàng Khoa\inst{1,2}}
+%
+\authorrunning{Nhóm 11 et al.}
+% First names are abbreviated in the running head.
+% If there are more than two authors, 'et al.' is used.
+%
+\institute{Khoa Mạng máy tính và Truyền thông \and
+Trường Đại học Công nghệ Thông tin, Đại học Quốc gia Thành phố Hồ Chí Minh
+\email{\{24520408,24520415\}@gm.uit.edu.vn} \email{khoanh@uit.edu.vn}}
+%
+\maketitle              % typeset the header of the contribution
+%
+\begin{abstract}
+Hiện nay, số lượng domain độc hại tăng lên nhanh chóng với nhiều loại nội dung độc hại đa dạng khác nhau, từ phishing cho đến các domain phát tán malware. Vì thế các model machine learning detect các domain đó ra đời cũng ngày càng nhiều, tuy nhiên nhiều phương pháp hiện tại chủ yếu xoay quanh detect dựa trên nội dung của domain đó, điều này gây khó khăn bởi với mỗi loại domain độc hại sẽ có dạng nội dung khác nhau, đồng thời các model này chỉ có thể detect thành công khi domain có nội dung, tức đã thực hiện tấn công. Chúng tôi thực hiện lại theo paper, xây dựng một model detect domain độc hại mà thay vì tập trung dựa trên nội dung thì dựa trên cơ sở hạ tầng hosting của các domain đó, từ đó giúp cho các loại domain độc hại detect được đa dạng hơn và detect từ sớm, ngay cả khi domain đó chưa có nội dung, bằng cách xây dựng heterogeneous graph để liên kết các domain theo cơ sở hạ tầng hosting của nó. Thêm vào đó, từ những hạn chế tác giả có đề cập trong paper rằng model gốc có thể bỏ qua một số domain độc hại đặc biệt nên chúng tôi phát triển thêm áp dụng một model detect dựa trên nội dung để lọc các false negative nếu có, làm tăng độ chính xác nhất có thể. Không chỉ vậy, nhóm cũng thử sử dụng phương pháp few-shot learning để tranning để mô phỏng tình huống thực tế khi chỉ có ít mẫu domain độc hại mới được gán nhãn. Kết quả thực nghiệm cho thấy phương pháp kết hợp MANTIS và model phishing dectection base content có kết quả khá tốt: F1-score là 85.23\% và precision là 100\%, mặc dù còn hạn chế rằng vẫn còn tồn tại một số loại domain có thể vượt qua model này. 
+
+\keywords{Zero-Day Malicious Domains \and Graph Neural Network \and Phishing Detection.}
+\end{abstract}
+%
+%
+%
+\input{sections/introduction}
+\input{sections/related-work}
+\input{sections/methodology}
+\input{sections/evaluation}
+\input{sections/conclusion}
+
+
+\begin{credits}
+\subsubsection{Source code/Dataset} \url{https://github.com/daik0000/NT140-Project-OurMANTIS}
+\end{credits}
+%
+% ---- Bibliography ----
+%
+% BibTeX users should specify bibliography style 'splncs04'.
+% References will then be sorted and formatted in the correct style.
+%
+\bibliographystyle{splncs04}
+\bibliography{references}
+\end{document}

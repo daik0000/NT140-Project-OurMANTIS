@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable, Optional
 
-from hosting_features import (
+from src.features.hosting_features import (
     VirusTotalAuthError,
     VirusTotalClient,
     VirusTotalError,

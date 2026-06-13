@@ -12,9 +12,15 @@ import json
 import logging
 import math
 import os
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+for pth in [str(PROJECT_ROOT / "src"), str(PROJECT_ROOT / "src" / "features"), str(PROJECT_ROOT / "src" / "collection")]:
+    if pth not in sys.path:
+        sys.path.insert(0, pth)
 
 from hosting_features import (
     VirusTotalAuthError,
@@ -45,19 +51,19 @@ META_FILENAME = "meta.json"
 ROWS_DIRNAME = "rows"
 VT_CACHE_DIRNAME = "vt_cache"
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 DEFAULT_NODES_PATH = (
-    Path(__file__).resolve().parents[1]
-    / "Stage2-GraphExpansion"
+    PROJECT_ROOT
     / "output"
     / "graph_2026-05-07"
     / "nodes.csv"
 )
 DEFAULT_SEED_DIR = (
-    Path(__file__).resolve().parents[1]
-    / "Stage1-CollectingSeeds"
+    PROJECT_ROOT
     / "output"
 )
-DEFAULT_RESULTS_DIR = Path(__file__).resolve().with_name("results")
+DEFAULT_RESULTS_DIR = PROJECT_ROOT / "results" / "mantis_stage3"
 DEFAULT_EXPORT_CSV_PATH = Path(__file__).resolve().with_name("node_features.csv")
 DEFAULT_TEST2_CSV_PATH = Path(__file__).resolve().with_name("node_features.test2.csv")
 
