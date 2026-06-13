@@ -1,0 +1,131 @@
+{
+  "x_path": "output\\X_full.npz",
+  "vectors_path": "output\\vectors_full.npz",
+  "models_dir": "models",
+  "model_path": "models\\xgb_phishing.pkl",
+  "copied_artifacts": {
+    "tfidf_vectorizer.pkl": "models\\tfidf_vectorizer.pkl",
+    "url_tokenizer.pkl": "models\\url_tokenizer.pkl",
+    "feature_config.json": "models\\feature_config.json"
+  },
+  "feature_config": {
+    "feature_order": [
+      "F2",
+      "F1",
+      "F3_F15"
+    ],
+    "url_max_len": 200,
+    "tfidf_max_features": 25000,
+    "tfidf_analyzer": "char",
+    "tfidf_ngram_range": [
+      1,
+      3
+    ],
+    "f3_f15_names": [
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "F13",
+      "F14",
+      "F15"
+    ],
+    "label_mapping": {
+      "benign": 0,
+      "phishing": 1
+    }
+  },
+  "threshold": 0.5,
+  "sort_by_id": false,
+  "sorted_applied": false,
+  "matrix_info": {
+    "shape": [
+      60095,
+      20598
+    ],
+    "nnz": 54585827,
+    "has_nan": false,
+    "has_inf": false,
+    "all_finite": true
+  },
+  "x_shape": [
+    60095,
+    20598
+  ],
+  "y_distribution": {
+    "0": 32926,
+    "1": 27169
+  },
+  "ids_sorted_before": false,
+  "ids_first_10": [
+    5535,
+    5704,
+    5705,
+    6123,
+    6124,
+    6125,
+    6161,
+    6253,
+    6785,
+    6814
+  ],
+  "train_size": 48076,
+  "test_size": 12019,
+  "train_ids_first_10": [
+    1732854,
+    83596,
+    32001,
+    203293,
+    139101,
+    198016,
+    220656,
+    220753,
+    1183715,
+    446745
+  ],
+  "test_ids_first_10": [
+    111974,
+    94311,
+    1312424,
+    129168,
+    1193102,
+    1318386,
+    2298,
+    112257,
+    210319,
+    14588
+  ],
+  "model_params": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "subsample": 0.9,
+    "colsample_bytree": 0.9,
+    "random_state": 42,
+    "eval_metric": "logloss",
+    "n_jobs": -1,
+    "device": "cuda"
+  },
+  "metrics": {
+    "accuracy": 0.9609784507862551,
+    "precision": 0.9774956722446624,
+    "recall": 0.9352226720647774,
+    "f1_score": 0.955892034233048,
+    "auc": 0.9914756186546141,
+    "fpr": 0.01776765375854214,
+    "tpr": 0.9352226720647774,
+    "confusion_matrix": {
+      "tn": 6468,
+      "fp": 117,
+      "fn": 352,
+      "tp": 5082
+    },
+    "classification_report": "              precision    recall  f1-score   support\n\n      benign       0.95      0.98      0.97      6585\n    phishing       0.98      0.94      0.96      5434\n\n    accuracy                           0.96     12019\n   macro avg       0.96      0.96      0.96     12019\nweighted avg       0.96      0.96      0.96     12019\n"
+  }
+}
