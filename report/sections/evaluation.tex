@@ -1,0 +1,130 @@
+\section{Thử nghiệm và đánh giá} \label{sec:experiment}
+\subsection{Thiết lập thực nghiệm}
+\textbf{Dữ liệu:} Đồ thị huấn luyện MANTIS được xây dựng từ 4 ngày dữ liệu (09/05, 10/05, 12/05, 13/05/2026) với tổng cộng $\sim$ 11.000 node. Tập kiểm thử cho so sánh ba pipeline gồm 302 URL (100 lành tính, 202 độc hại). Bộ phát hiện phishing huấn luyện trên 60.100 mẫu~\cite{aljofey2022}.
+
+\textbf{Môi trường:} Thử nghiệm được thực hiện trên máy cục bộ (Windows 11) với Python 3.11. Các thư viện chính bao gồm: PyTorch 2.5, PyTorch Geometric 2.7, XGBoost 3.2, và scikit-learn 1.8. Toàn bộ quy trình được quản lý thông qua môi trường ảo (\texttt{venv}).
+
+\textbf{Ngưỡng phân loại:} MANTIS dùng ngưỡng confidence $\geq$ 0.70; Phishing Detector dùng ngưỡng xác suất $\geq$ 0.85 và confidence $\geq$ 0.90 để đảm bảo độ chính xác cao.
+
+\subsection{Kết quả MANTIS gốc}
+Bảng~\ref{tab:mantis_module} trình bày kết quả kiểm thử của MANTIS (Module 1) trên tập dữ liệu mô phỏng.
+
+\begin{table}[H] 
+\centering 
+\caption{Kết quả kiểm thử MANTIS GNN trên tập mô phỏng} 
+\label{tab:mantis_module} 
+\small 
+\begin{tabular}{lc} 
+\toprule 
+\textbf{Chỉ số} & \textbf{Giá trị} \\ 
+\midrule 
+Accuracy   & 95\%  \\ 
+Precision  & 94--95\% \\ 
+Recall     & 89--92\% \\ 
+F1-score   & 91--95\% \\ 
+\bottomrule 
+\end{tabular} 
+\end{table}
+
+\subsection{So sánh ba pipeline}
+Bảng~\ref{tab:compare} trình bày kết quả so sánh ba chế độ trên tập benchmark 302 URL với ma trận nhầm lẫn đầy đủ.
+
+\begin{table}[H] 
+\centering 
+\caption{So sánh hiệu năng ba pipeline trên tập kiểm thử (TN=100 lành tính, 202 độc hại)} 
+\label{tab:compare} 
+\small 
+\setlength{\tabcolsep}{4pt} 
+\begin{tabular}{lcccccc} 
+\toprule 
+\textbf{Pipeline} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{FPR} \\ 
+\midrule 
+MANTIS gốc           & 57.28 & 100.0 & 36.14 & 53.09 & 0.0 \\ 
++Phishing Det.       & 82.78 & 100.0 & 74.26 & \textbf{85.23} & 0.0 \\ 
++Few-shot            & 57.95 & 100.0 & 37.13 & 54.15 & 0.0 \\ 
+\bottomrule 
+\end{tabular} 
+\end{table}
+
+\begin{table}[H] 
+\centering 
+\caption{Ma trận nhầm lẫn của ba pipeline} 
+\label{tab:confusion} 
+\small 
+\begin{tabular}{lcccc} 
+\toprule 
+\textbf{Pipeline} & \textbf{TN} & \textbf{FP} & \textbf{FN} & \textbf{TP} \\ 
+\midrule 
+MANTIS gốc     & 100 & 0 & 129 & 73  \\ 
++Phishing Det. & 100 & 0 & 52  & 150 \\ 
++Few-shot      & 100 & 0 & 127 & 75  \\ 
+\bottomrule 
+\end{tabular} 
+\end{table}
+
+\subsection{Phân tích kết quả}
+\textbf{MANTIS gốc} cho thấy đặc tính rất thận trọng: precision 100\% nhưng recall chỉ 36.14\%. Nguyên nhân chính là dữ liệu mô phỏng quy mô nhỏ (4 ngày, $\sim$ 11.000 node) không đủ để mô hình học được đầy đủ các mẫu hạ tầng độc hại đa dạng. Ngoài ra, nhiều tên miền trong tập kiểm thử là domain mới hoàn toàn chưa có trong đồ thị huấn luyện, khiến GNN không thể suy luận dựa trên láng giềng.
+
+\textbf{Pipeline kết hợp Phishing Detector} cải thiện recall từ 36.14\% lên 74.26\%, tương đương phát hiện thêm 77 tên miền độc hại (từ 73 lên 150 TP), trong khi FP vẫn bằng 0. Điều này xác nhận tính bổ sung của hai hướng tiếp cận: MANTIS xử lý tốt tên miền độc hại có hạ tầng liên quan, còn Phishing Detector bắt được các tên miền phishing dựa trên đặc trưng URL/HTML mà không cần thông tin hạ tầng.
+
+\textbf{Few-shot prototypical head} chỉ cải thiện nhẹ (TP từ 73 lên 75), cho thấy trong thiết lập hiện tại, phần mở rộng này chưa đạt hiệu quả như kỳ vọng. Nguyên nhân có thể do: (i)~support set từ 4 ngày dữ liệu overlap cao không đa dạng đủ; (ii)~embedding space của frozen encoder chưa được tối ưu cho metric learning.
+
+\begin{figure}[H] 
+\centering 
+\begin{tikzpicture}
+    \begin{axis}[
+        ybar,
+        bar width=14pt,
+        width=13cm,
+        height=7.5cm,
+        ymin=0, ymax=115, % Đặt lớn hơn 100 một chút để có chỗ ghi số liệu trên đầu cột
+        ylabel={Phần trăm (\%)},
+        symbolic x coords={Accuracy, Precision, Recall, F1-score},
+        xtick=data,
+        nodes near coords,
+        nodes near coords align={vertical},
+        every node near coord/.append style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/precision=2},
+        legend style={at={(0.5,-0.15)}, anchor=north, legend columns=-1, draw=gray!50, font=\footnotesize},
+        enlarge x limits=0.2,
+        ymajorgrids=true,
+        grid style=dashed,
+        axis lines*=left,
+    ]
+        
+        % Dữ liệu: MANTIS gốc (Xanh dương nhạt)
+        \addplot[fill=cyan!30, draw=cyan!70!black] coordinates {
+            (Accuracy, 57.28) 
+            (Precision, 100.0) 
+            (Recall, 36.14) 
+            (F1-score, 53.09)
+        };
+        
+        % Dữ liệu: MANTIS + Phishing Det. (Xanh lá)
+        \addplot[fill=green!40, draw=green!60!black, 
+            nodes near coords style={font=\scriptsize\bfseries} % Làm đậm các giá trị này, đặc biệt là 85.23
+        ] coordinates {
+            (Accuracy, 82.78) 
+            (Precision, 100.0) 
+            (Recall, 74.26) 
+            (F1-score, 85.23)
+        };
+        
+        % Dữ liệu: MANTIS + Few-shot (Cam)
+        \addplot[fill=orange!50, draw=orange!80!black] coordinates {
+            (Accuracy, 57.95) 
+            (Precision, 100.0) 
+            (Recall, 37.13) 
+            (F1-score, 54.15)
+        };
+
+        \legend{MANTIS gốc, MANTIS + Phishing, MANTIS + Few-shot}
+    \end{axis}
+\end{tikzpicture}
+\caption{So sánh hiệu năng ba pipeline theo các chỉ số đánh giá.} 
+\label{fig:compare} 
+\end{figure}
+
+\subsection{Hạn chế}
+\begin{enumerate}[leftmargin=*, itemsep=2pt] 
+    \textbf{Quy mô dữ liệu hạn chế:} Không có quyền truy cập Farsight PDNS thương mại, đồ thị chỉ có 4 ngày dữ liệu và khoảng 11.000 node, nhỏ hơn nhiều so với hệ thống gốc ($>$ 700.000 node/tuần).
+\end{enumerate}
